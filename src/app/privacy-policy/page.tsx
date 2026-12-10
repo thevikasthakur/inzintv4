@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { FooterSection } from '@/components/sections';
 import { Shield, Mail, Phone, MapPin } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -373,6 +374,7 @@ export default function PrivacyPolicyPage() {
           </div>
         </div>
       </section>
+      <FooterSection />
     </div>
   );
 }

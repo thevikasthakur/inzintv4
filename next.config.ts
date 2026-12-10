@@ -25,7 +25,7 @@ const nextConfig: NextConfig = {
       { source: "/resources/news-events/:path*", destination: CASE_STUDIES, permanent: false },
       { source: "/resources/tools/infographics", destination: CASE_STUDIES, permanent: false },
       { source: "/inzint-ai/ai-knowledge-hub/:path*", destination: CASE_STUDIES, permanent: false },
-      { source: "/blog/:path*", destination: CASE_STUDIES, permanent: false },
+      // /blog is live again (December 2026), so it is no longer redirected.
       { source: "/portfolio", destination: CASE_STUDIES, permanent: true },
 
       // Service catalogue consolidated to the eleven services Inzint delivers.
