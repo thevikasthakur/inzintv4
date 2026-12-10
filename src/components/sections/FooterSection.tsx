@@ -32,6 +32,11 @@ const services = [
   { name: 'Maintenance & Support', href: '/services/it-managed-services/maintenance-support' },
 ];
 
+// Inzint's own products. External, followed links (no nofollow), rendered on the server.
+const products = [
+  { name: 'PeopleParity ERP', href: 'https://www.peopleparity.com/' },
+];
+
 const company = [
   { name: 'About Inzint', href: '/about' },
   { name: 'Leadership', href: '/about/company/leadership' },
@@ -55,6 +60,7 @@ const industries = [
 
 const resources = [
   { name: 'Case Studies', href: '/resources/tools/case-studies' },
+  { name: 'Blog', href: '/blog' },
   { name: 'La Cuisine de Bernard rebuild', href: '/case-studies/la-cuisine-de-bernard-wordpress-nextjs-payload-mongodb-migration' },
   { name: 'Thotis IA re-architecture', href: '/case-studies/thotis-ai-platform-rearchitecture' },
   { name: 'App Cost Calculator', href: '/resources/tools/app-cost-calculator' },
@@ -164,14 +170,30 @@ export default function FooterSection() {
                 </ul>
               </motion.div>
 
-              {/* Company */}
+              {/* Our Products (next to Services), then Company in the same column */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
               >
-                <h4 className="text-white font-semibold mb-4">Company</h4>
+                <h4 className="text-white font-semibold mb-4">Our Products</h4>
+                <ul className="space-y-3">
+                  {products.map((product) => (
+                    <li key={product.name}>
+                      <a
+                        href={product.href}
+                        target="_blank"
+                        rel="noopener"
+                        className="hover:text-primary-400 transition-colors inline-block"
+                      >
+                        {product.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+
+                <h4 className="text-white font-semibold mb-4 mt-10">Company</h4>
                 <ul className="space-y-3">
                   {company.map((item) => (
                     <li key={item.name}>

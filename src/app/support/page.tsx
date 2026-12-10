@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { FooterSection } from '@/components/sections';
 import { Headset, Mail, Phone, MapPin, Clock, AlertTriangle, HelpCircle, Globe, Bot, Server, Code } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -290,6 +291,7 @@ export default function CustomerSupportPage() {
           </div>
         </div>
       </section>
+      <FooterSection />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { FooterSection } from '@/components/sections';
 import { RotateCcw, Mail, Phone, MapPin } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -224,6 +225,7 @@ export default function CancellationRefundPolicyPage() {
           </div>
         </div>
       </section>
+      <FooterSection />
     </div>
   );
 }

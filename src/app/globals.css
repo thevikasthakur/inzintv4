@@ -340,6 +340,31 @@ body {
   border-radius: 0.75rem;
 }
 
+.case-study-prose figure {
+  margin: 3rem 0;
+}
+
+.case-study-prose figure img {
+  margin: 0;
+}
+
+.case-study-prose figcaption {
+  margin-top: 0.85rem;
+  color: #6b7280;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Blog screenshots are wide dashboards: let them run past the text column on large screens. */
+@media (min-width: 1024px) {
+  .blog-prose figure {
+    margin-left: -100px;
+    margin-right: -100px;
+  }
+}
+
 .case-study-prose em {
   color: #6b7280;
 }

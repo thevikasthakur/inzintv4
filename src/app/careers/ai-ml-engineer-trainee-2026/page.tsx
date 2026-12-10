@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { FooterSection } from '@/components/sections';
 import TraineePosting from './TraineePosting';
 
 export const metadata: Metadata = {
@@ -9,5 +10,10 @@ export const metadata: Metadata = {
 };
 
 export default function TraineePostingPage() {
-  return <TraineePosting />;
+  return (
+    <>
+      <TraineePosting />
+      <FooterSection />
+    </>
+  );
 }

@@ -83,6 +83,37 @@ export type CaseStudy = CaseStudyRecord & {
 
 export const caseStudyRecords: CaseStudyRecord[] = [
   {
+    // Inzint's own product rather than a client engagement. Every figure below
+    // is taken from peopleparity.com (see the link brief of 3 December 2026).
+    id: 'peopleparity-erp',
+    slug: '/case-studies/peopleparity-erp',
+    client: 'Inzint product',
+    sector: 'Business software',
+    industry: 'Business software (ERP)',
+    engagement: 'Building PeopleParity ERP',
+    title: 'One platform for HR, sales, projects, assets and accounting.',
+    headline: 'Building PeopleParity ERP: one platform for the whole company',
+    dek:
+      'Nine business applications on one shared set of people, customers and permissions, with one login and one per-user subscription.',
+    services: ['Product development', 'SaaS', 'Web app'],
+    stack: ['Microsoft Entra ID', 'Model Context Protocol', 'English and Arabic (RTL)'],
+    period: 'Inzint product',
+    publishedDate: '2026-12-09',
+    markdownPath: 'case-studies-md/peopleparity/peopleparity-case-study.md',
+    cover: {
+      kind: 'illustration',
+      src: '/assets/images/blog/introducing-peopleparity-erp/introducing-peopleparity-erp.jpg',
+      alt: 'PeopleParity ERP dashboard',
+      backdrop: '#f4f4f6',
+    },
+    proof: [
+      { value: '9', label: 'applications' },
+      { value: '250', label: 'countries' },
+      { value: '2', label: 'languages: English and Arabic' },
+    ],
+    highlight: { value: '9', label: 'applications · 250 countries · English and Arabic' },
+  },
+  {
     id: 'zoeymed',
     slug: '/case-studies/zoeymed-ivf-clinic-management-platform',
     client: 'ZoeyMed',
