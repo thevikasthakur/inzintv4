@@ -3148,18 +3148,8 @@ export function AnimatedCodeScreen() {
 
   return (
     <div className="relative w-full h-full perspective-1000">
-      {/* 3D Screen Container */}
+      {/* Screen Container: kept flat and level (no 3D tilt) */}
       <motion.div
-        initial={{ rotateY: -15, rotateX: 5 }}
-        animate={{
-          rotateY: [-15, -12, -15],
-          rotateX: [5, 7, 5],
-        }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
         className="relative w-full h-full transform-gpu"
         style={{
           transformStyle: 'preserve-3d',
@@ -3169,7 +3159,6 @@ export function AnimatedCodeScreen() {
         <div
           className="absolute inset-0 rounded-3xl bg-gradient-to-br from-gray-800 via-gray-900 to-black shadow-2xl"
           style={{
-            transform: 'translateZ(-20px)',
             boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
           }}
         >
