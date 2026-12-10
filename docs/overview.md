@@ -27,6 +27,10 @@ Routes live under `src/app/**`, one folder per route (App Router). Major areas:
   - `ai-tech-solutions/**` — AI Agent Development, AI Consulting, ChatGPT Integration, Custom LLM,
     Generative AI, Machine Learning.
   - `ai-knowledge-hub/**` — AI use cases, blog, guides, resources.
+- `/case-studies/**` — long-form case studies (markdown in `case-studies-md/`), indexed at
+  `/resources/tools/case-studies`; includes Inzint's own product, PeopleParity ERP.
+- `/blog/**` — blog posts; records in `src/data/blog.ts`, ready-to-publish HTML bodies in
+  `blog-content/`, rendered on the server so every link is in the page source.
 - `/about/**`, `/careers/**`, `/contact`, `/hire-developers`, `/resources/**`, `/support`, and legal
   pages (`privacy-policy`, `terms-of-service`, `cancellation-refund-policy`).
 

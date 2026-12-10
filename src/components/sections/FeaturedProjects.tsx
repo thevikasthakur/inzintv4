@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 interface Mockup {
   main: string;
@@ -32,10 +33,35 @@ interface Project {
   logo?: string;
   label?: string;
   accentColor?: string;
+  /** External product site. When set, the title links to it (followed, server-rendered). */
+  href?: string;
+  /** Internal case study for the project. */
+  caseStudyHref?: string;
+  /** Alt text for the product image, when it differs from the title. */
+  imageAlt?: string;
   mockup: Mockup;
 }
 
 const projects: Project[] = [
+  {
+    // Inzint's own product. The title link follows the PeopleParity link brief:
+    // href https://www.peopleparity.com/, anchor "PeopleParity ERP", no nofollow.
+    id: "peopleparity",
+    title: "PeopleParity ERP",
+    description:
+      "One ERP suite for growing companies: HR and payroll, CRM, recruitment, learning, projects, assets, inventory, accounting and documents, under one per-user subscription.",
+    categories: ["ERP", "SaaS", "Web App", "Product Development"],
+    bgColor: "#F4F2F6",
+    label: "Inzint product",
+    accentColor: "#5B2E5F",
+    href: "https://www.peopleparity.com/",
+    caseStudyHref: "/case-studies/peopleparity-erp",
+    imageAlt: "PeopleParity ERP dashboard",
+    mockup: {
+      main: "/assets/images/blog/introducing-peopleparity-erp/introducing-peopleparity-erp.jpg",
+      mainSm: "/assets/images/blog/introducing-peopleparity-erp/introducing-peopleparity-erp.jpg",
+    },
+  },
   // {
   //   id: 'bapco',
   //   title: 'Fuel, Play, and Earn: A Smart E-Wallet for Everyday Use',
@@ -286,7 +312,18 @@ export default function FeaturedProjects() {
                     <h1
                       className={`text-primary text-2xl md:text-4xl font-semibold rtl:font-bold leading-normal md:leading-[42px] lg:leading-[48px] ${project.logo ? "mt-10" : "mt-6"}`}
                     >
-                      {project.title}
+                      {project.href ? (
+                        <a
+                          href={project.href}
+                          target="_blank"
+                          rel="noopener"
+                          className="underline-offset-4 hover:underline"
+                        >
+                          {project.title}
+                        </a>
+                      ) : (
+                        project.title
+                      )}
                     </h1>
                     <p className="font-normal text-base mt-4 text-content-secondary leading-normal">
                       {project.description}
@@ -301,6 +338,15 @@ export default function FeaturedProjects() {
                         </div>
                       ))}
                     </div>
+                    {project.caseStudyHref && (
+                      <Link
+                        href={project.caseStudyHref}
+                        className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+                      >
+                        Read the case study
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    )}
                   </div>
                 </div>
               ))}
@@ -435,6 +481,17 @@ const ProjectMockup = ({
             />
           </div>
         </>
+      ) : project.id === "peopleparity" ? (
+        <div className="absolute inset-0 flex items-center justify-center p-4 md:p-8">
+          <Image
+            src={project.mockup.main}
+            alt={project.imageAlt ?? project.title}
+            width={1600}
+            height={900}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="h-auto max-h-full w-full object-contain"
+          />
+        </div>
       ) : (
         <>
           <Image
